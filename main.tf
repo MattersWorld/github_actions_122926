@@ -30,3 +30,47 @@ resource "aws_vpc" "example" {
     "Name" = "tf-actions-vpc"
   }
 }
+
+# Create 2 public and 2 private subnets
+resource "aws_subnet" "public-subnet-1a" {
+  cidr_block        = "10.0.1.0/24"
+  availability_zone = "us-east-1a"
+
+  tags = {
+    Name = "public_1"
+  }
+}
+
+resource "aws_subnet" "public-subnet-1b" {
+  cidr_block        = "10.0.2.0/24"
+  availability_zone = "us-east-1b"
+
+  tags = {
+    Name = "public_2"
+  }
+}
+
+resource "aws_subnet" "private-subnet-1a" {
+  cidr_block        = "10.0.11.0/24"
+  availability_zone = "us-east-1a"
+
+  tags = {
+    Name = "private_1"
+  }
+}
+
+resource "aws_subnet" "private-subnet-1b" {
+  cidr_block        = "10.0.12.0/24"
+  availability_zone = "us-east-1b"
+
+  tags = {
+    Name = "private_2"
+  }
+}
+
+
+resource "aws_internet_gateway" "igw" {
+  tags = {
+    Name = "tf-actions-vpc-igw"
+  }
+}
